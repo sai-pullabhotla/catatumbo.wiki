@@ -1,7 +1,7 @@
 * [[Home]]
 * [[Quick Start]]
 * [[Annotations]]
-  * [[Entity]]
+  * [Entity](Entity-Annotation)
   * [[Identifier]]
   * [[Property]]
   * [[Ignore]]
