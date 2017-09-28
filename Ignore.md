@@ -1,0 +1,1 @@
+Add this annotation to any field of your model class to hint the framework. 
