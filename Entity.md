@@ -1,0 +1,1 @@
+Use this annotation on a model class to mark it as a persistable entity. 
