@@ -58,7 +58,6 @@ public class Person {
   }
 
 }
-
 ```
 ## Builder Pattern 
 
@@ -153,14 +152,12 @@ public class PersonDAO {
   }
 
 }
-
 ```
 # Insert an Entity
 
 ## Classic JavaBeans Pattern
 
 ```java
-
 import java.time.LocalDate;
 
 import com.jmethods.catatumbo.EntityManagerException;
@@ -181,7 +178,6 @@ public class CreatePerson {
   }
 
 }
-
 ```
 ## Builder Pattern
 
@@ -205,7 +201,6 @@ public class CreatePerson {
   }
 
 }
-
 ```
 
 When you run either of the CreatePerson programs, a new entity will be created in Google Cloud Datastore. The console should have something like this: 
@@ -235,11 +230,52 @@ public class ReadPersonById {
   }
 
 }
-
 ```
 When you run this program, the Person entity with the specified ID will be read from the Google Cloud Datastore and the details are printed to the console as shown below: 
 
 ```
 ID: 5754272234864640; Name: John Doe; Birth Date: 1990-02-15
 ```
+# Update an Entity
+
+```java
+import java.time.LocalDate;
+
+import com.jmethods.catatumbo.EntityManagerException;
+
+public class UpdatePerson {
+  public static void main(String[] args) {
+    try {
+      // Read an existing entity and print the details to the console
+      Person person = PersonDAO.getInstance().read(5754272234864640L);
+      System.out.printf("[Original] ID: %d; Name: %s; Birth Date: %s%n", person.getId(),
+          person.getName(), person.getBirthDate());
+      // Change one or more attributes
+      person.setName("John Smith");
+      person.setBirthDate(LocalDate.now());
+      person = PersonDAO.getInstance().update(person);
+      System.out.printf("[Updated] ID: %d; Name: %s; Birth Date: %s%n", person.getId(),
+          person.getName(), person.getBirthDate());
+    } catch (EntityManagerException exp) {
+      exp.printStackTrace();
+    }
+  }
+
+}
+```
+
+Running this program should print the following to the Console: 
+
+```
+[Original] ID: 5754272234864640; Name: John Doe; Birth Date: 1990-02-15
+[Updated] ID: 5754272234864640; Name: John Smith; Birth Date: 2017-09-29
+```
+
+The screenshot below shows the updated entity:
+ 
+![Screenshot of GCD Console showing the updated Person Entity](https://catatumbo.io/wiki-assets/update-person.png)
+
+
+
+
 
