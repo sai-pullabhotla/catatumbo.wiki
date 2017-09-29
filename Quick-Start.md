@@ -163,15 +163,21 @@ public class PersonDAO {
 
 import java.time.LocalDate;
 
+import com.jmethods.catatumbo.EntityManagerException;
+
 public class CreatePerson {
 
   public static void main(String[] args) {
     Person person = new Person();
     person.setName("John Doe");
     person.setBirthDate(LocalDate.of(1990, 2, 15));
-    PersonDAO dao = PersonDAO.getInstance();
-    person = dao.create(person);
-    System.out.printf("Person entity with ID %d was created successfully", person.getId());
+    try {
+      PersonDAO dao = PersonDAO.getInstance();
+      person = dao.create(person);
+      System.out.printf("Person entity with ID %d was created successfully", person.getId());
+    } catch (EntityManagerException e) {
+      e.printStackTrace();
+    }
   }
 
 }
@@ -182,14 +188,20 @@ public class CreatePerson {
 ```java
 import java.time.LocalDate;
 
+import com.jmethods.catatumbo.EntityManagerException;
+
 public class CreatePerson {
 
   public static void main(String[] args) {
     Person person = Person.newBuilder().setName("John Doe").setBirthDate(LocalDate.of(1990, 2, 15))
         .build();
-    PersonDAO dao = PersonDAO.getInstance();
-    person = dao.create(person);
-    System.out.printf("Person entity with ID %d was created successfully", person.getId());
+    try {
+      PersonDAO dao = PersonDAO.getInstance();
+      person = dao.create(person);
+      System.out.printf("Person entity with ID %d was created successfully", person.getId());
+    } catch (EntityManagerException exp) {
+      exp.printStackTrace();
+    }
   }
 
 }
@@ -198,11 +210,36 @@ public class CreatePerson {
 
 When you run either of the CreatePerson programs, a new entity will be created in Google Cloud Datastore. The console should have something like this: 
 
-```txt
+```
 Person entity with ID 5754272234864640 was created successfully
 ```
 
 Log into Google Cloud Console and make sure the new Person entity is created as shown below: 
 
 ![Screenshot of GCD Console showing the new Person Entity](https://catatumbo.io/wiki-assets/insert-person.png)
+
+# Read (or Retrieve) an Entity by ID
+
+```java
+import com.jmethods.catatumbo.EntityManagerException;
+
+public class ReadPersonById {
+  public static void main(String[] args) {
+    try {
+      Person person = PersonDAO.getInstance().read(5754272234864640L);
+      System.out.printf("ID: %d; Name: %s; Birth Date: %s", person.getId(), person.getName(),
+          person.getBirthDate());
+    } catch (EntityManagerException exp) {
+      exp.printStackTrace();
+    }
+  }
+
+}
+
+```
+When you run this program, the Person entity with the specified ID will be read from the Google Cloud Datastore and the details are printed to the console as shown below: 
+
+```
+ID: 5754272234864640; Name: John Doe; Birth Date: 1990-02-15
+```
 
