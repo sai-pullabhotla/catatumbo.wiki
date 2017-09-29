@@ -17,9 +17,9 @@ dependencies {
 }
 ```
 
-# Define your model class 
-Model classes can either use classic Java Beans pattern (aka POJO) or Builder pattern. In either case, note that the model class is annotated with @Entity. Also, the id field is annotated as @Identifier. 
-## Classic Java Beans Pattern 
+# Define Model Class 
+Model classes can either use classic [JavaBeans Pattern](https://en.wikipedia.org/wiki/JavaBeans) or [Builder Pattern](https://en.wikipedia.org/wiki/Builder_pattern). In either case, note that the model class is annotated with `@Entity`. Also, the id field is annotated as `@Identifier`. 
+## Classic JavaBeans Pattern 
 ```java
 import java.time.LocalDate;
 
@@ -120,7 +120,8 @@ public class Person {
 
 }
 ```
-# Create Person DAO
+# Create DAO
+Now let's create a simple DAO to create, read, update and delete `Person` entities. 
 
 ```java
 import com.jmethods.catatumbo.EntityManager;
@@ -154,9 +155,9 @@ public class PersonDAO {
 }
 
 ```
-# Insert a Person Entity to Google Cloud Datastore 
+# Insert an Entity
 
-## Classic Java Beans Pattern
+## Classic JavaBeans Pattern
 
 ```java
 
@@ -176,5 +177,32 @@ public class CreatePerson {
 }
 
 ```
+## Builder Pattern
 
+```java
+import java.time.LocalDate;
+
+public class CreatePerson {
+
+  public static void main(String[] args) {
+    Person person = Person.newBuilder().setName("John Doe").setBirthDate(LocalDate.of(1990, 2, 15))
+        .build();
+    PersonDAO dao = PersonDAO.getInstance();
+    person = dao.create(person);
+    System.out.printf("Person entity with ID %d was created successfully", person.getId());
+  }
+
+}
+
+```
+
+When you run either of the CreatePerson programs, a new entity will be created in Google Cloud Datastore. The console should have something like this: 
+
+```txt
+Person entity with ID 5754272234864640 was created successfully
+```
+
+Log into Google Cloud Console and make sure the new Person entity is created as shown below: 
+
+![Screenshot of GCD Console showing the new Person Entity](https://catatumbo.io/wiki-assets/insert-person.png)
 
