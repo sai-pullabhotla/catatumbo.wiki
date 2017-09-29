@@ -275,6 +275,42 @@ The screenshot below shows the updated entity:
  
 ![Screenshot of GCD Console showing the updated Person Entity](https://catatumbo.io/wiki-assets/update-person.png)
 
+# Delete an Entity
+
+```java
+
+package com.example.catatumbo_wiki.pojo;
+
+import com.jmethods.catatumbo.EntityManagerException;
+
+public class DeletePerson {
+  public static void main(String[] args) {
+    try {
+      // Read an existing entity and print the details to the console
+      Person person = PersonDAO.getInstance().read(5754272234864640L);
+      System.out.printf("[Original] ID: %d; Name: %s; Birth Date: %s%n", person.getId(),
+          person.getName(), person.getBirthDate());
+      // Change one or more attributes
+      PersonDAO.getInstance().delete(person);
+      System.out.printf("Person with ID %d was deleted successfully%n", person.getId());
+    } catch (EntityManagerException exp) {
+      exp.printStackTrace();
+    }
+  }
+
+}
+```
+
+Running this program would print the below to the Console. 
+
+```
+[Original] ID: 5754272234864640; Name: John Smith; Birth Date: 2017-09-29
+Person with ID 5754272234864640 was deleted successfully
+```
+
+The screenshot below illustrates that the entity is deleted from the Google Cloud Datastore: 
+
+![Screenshot of GCD Console showing no Person entities](https://catatumbo.io/wiki-assets/delete-person.png)
 
 
 
