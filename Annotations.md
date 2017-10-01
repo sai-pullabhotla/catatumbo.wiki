@@ -1,1 +1,1 @@
-Catatumbo provides various annotations that can be used in your model classes. 
+Catatumbo provides various annotations to customize how objects are mapped to Google Cloud Datastore. Click on a subtopic to learn more. 
