@@ -2,6 +2,6 @@
 * [[Quick Start]]
 * [[Annotations]]
   * [Entity](Entity-Annotation)
-  * [[Identifier]]
-  * [[Property]]
-  * [[Ignore]]
+  * [[Identifier-Annotation]]
+  * [[Property-Annotation]]
+  * [[Ignore-Annotation]]
